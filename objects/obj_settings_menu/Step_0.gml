@@ -15,11 +15,14 @@ var accept_key = 0;
 var _left_click = mouse_check_button_pressed(mb_left);
 var just_opened = false;
 
+hover_icon = position_meeting(mouse_x, mouse_y, id);
+if (notice_timer > 0) notice_timer--;
+
 if (open_guard > 0) { just_opened = true; open_guard--; }
 
 
 if (!is_open) {
-    if (_left_click && position_meeting(mouse_x, mouse_y, id)) {
+	if (_left_click && hover_icon) {
         is_open = true;
         global.menu_focus = "language";
         menu_level = 0;
@@ -33,37 +36,33 @@ if (!is_open) {
 if (is_open && global.menu_focus == "language") {
     up_key = keyboard_check_pressed(vk_up);
     down_key = keyboard_check_pressed(vk_down);
-    accept_key = keyboard_check_pressed(vk_space);
-	
-    
+    accept_key = keyboard_check_pressed(vk_space) || keyboard_check_pressed(vk_enter);
+
+
+    // Esc goes back one page (the last row is always Back / Close)
     if (keyboard_check_pressed(vk_escape)) {
-        is_open = false;
-        global.menu_focus = "none";
-		menu_level = 0;
-		pos = 0;
+        pos = op_length - 1;
+        accept_key = true;
     }
 
-    
-    var menu_x1 = x;
-    var menu_y1 = y;
-	
 	if (!just_opened) {
+	    var _on_panel = ui_mouse_over(panel_x, panel_y, panel_w, panel_h);
 	    for (var i = 0; i < op_length; i++) {
-	        var row_top    = menu_y1 + op_border + (op_space * i);
-	        var row_bottom = row_top + op_space;
-        
-		
-	        if (mouse_x >= menu_x1 && mouse_x <= menu_x1 + width
-	        &&  mouse_y >= row_top && mouse_y <= row_bottom) {
-            
+	        if (ui_mouse_over(panel_x + pad, row_y(i), panel_w - pad * 2, row_h - 1)) {
 	            pos = i;
 	            if (_left_click) {
-	                accept_key = true; 
+	                accept_key = true;
 	            }
-			
 	        }
-			
-			if (just_opened) accept_key = false;   // don't let the opening click/Space also pick an option
+	    }
+
+	    // Clicking the icon again, or anywhere off the panel, closes the menu
+	    if (_left_click && (hover_icon || !_on_panel)) {
+	        is_open = false;
+	        global.menu_focus = "none";
+	        menu_level = 0;
+	        pos = 0;
+	        accept_key = false;
 	    }
 	}
 }
@@ -154,7 +153,7 @@ switch(menu_level) {
 		switch(pos) {
 			//Add Python
 			case 0: 
-				if (option_selected[1, 0] == true && total_checked <= 1) {}
+				if (option_selected[1, 0] == true && total_checked <= 1) { notice = "KEEP 1 LANGUAGE ON"; notice_timer = 120; }
 				else {
 					option_selected[1, 0] = !option_selected[1, 0];
 					if (option_selected[1, 0] == false && global.current_lesson_language == "Python") {
@@ -165,7 +164,7 @@ switch(menu_level) {
 				
 			//Add C
 			case 1: 
-				if (option_selected[1, 1] == true && total_checked <= 1) {}
+				if (option_selected[1, 1] == true && total_checked <= 1) { notice = "KEEP 1 LANGUAGE ON"; notice_timer = 120; }
 				else {
 					option_selected[1, 1] = !option_selected[1, 1];
 					if (option_selected[1, 1] == false && global.current_lesson_language == "C") {
@@ -176,7 +175,7 @@ switch(menu_level) {
 			
 			//Add Java
 			case 2:
-				if (option_selected[1, 2] == true && total_checked <= 1) {}
+				if (option_selected[1, 2] == true && total_checked <= 1) { notice = "KEEP 1 LANGUAGE ON"; notice_timer = 120; }
 				else {
 					option_selected[1, 2] = !option_selected[1, 2];
 					if (option_selected[1, 2] == false && global.current_lesson_language == "Java") {
@@ -241,8 +240,12 @@ switch(menu_level) {
 //Update length after changing menu_level
 //store # of options in current menu
 op_length = array_length(option[menu_level]);
+if (!is_open) notice_timer = 0;
 
 
 pos += down_key - up_key;
 if (pos >= op_length) {pos = 0};
 if (pos < 0) {pos = op_length-1};
+
+// Keep the panel next to the icon and on screen (Draw and the mouse checks use this)
+place_panel();

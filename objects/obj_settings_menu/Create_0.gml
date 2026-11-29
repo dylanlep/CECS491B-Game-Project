@@ -3,10 +3,27 @@
 is_open = false;
 open_guard = 0;
 
-width = 160;
-height = 100;
-op_border = 6;
-op_space = 16;
+// --- Dropdown panel look (position is worked out in Step so it stays on screen) ---
+panel_w = 208;
+pad     = 4;        // space inside the border
+head_h  = 16;       // title bar
+row_h   = 16;
+foot_h  = 14;       // hint line at the bottom
+panel_x = 0;
+panel_y = 0;
+panel_h = 0;
+hover_icon = false;
+notice = "";        // short warning, e.g. when the last language can't be removed
+notice_timer = 0;
+
+col_row_hi = make_color_rgb(50, 50, 104);
+col_line   = make_color_rgb(70, 70, 120);
+col_dim    = make_color_rgb(140, 140, 180);
+col_hint   = make_color_rgb(105, 105, 150);
+col_warn   = make_color_rgb(255, 170, 70);
+
+// Title for each menu_level
+page_title = ["SETTINGS", "LANGUAGES", "ADD / REMOVE", "CURRENT LESSON", "DIFFICULTY"];
 
 //general settings...
 option[0, 0] = "Language Lessons";
@@ -52,3 +69,44 @@ op_length = 0;
 menu_level = 0;
 
 pos = 0;
+
+
+// --- Helpers for drawing ---
+// What a row says on screen. option[] keeps the names the code checks ("Back", "Python"...).
+row_text = function(_level, _i) {
+    var _t = option[_level, _i];
+    switch (_t) {
+        case "Back":                  return "< BACK";
+        case "Close Menu":            return "CLOSE";
+        case "Language Lessons":      return "LANGUAGES";
+        case "Add/Remove Language":   return "ADD / REMOVE";
+        case "Select current lesson": return "CURRENT LESSON";
+    }
+    return string_upper(_t);
+};
+
+// How many languages are switched on
+langs_on = function() {
+    var _n = 0;
+    for (var i = 0; i < 3; i++) if (option_selected[1, i]) _n++;
+    return _n;
+};
+
+// Where the panel goes: under the icon, or above it if there's no room below
+place_panel = function() {
+    var _vx = 0, _vy = 0, _vw = room_width, _vh = room_height;
+    if (view_enabled) {
+        _vx = camera_get_view_x(view_camera[0]);
+        _vy = camera_get_view_y(view_camera[0]);
+        _vw = camera_get_view_width(view_camera[0]);
+        _vh = camera_get_view_height(view_camera[0]);
+    }
+    panel_h = head_h + pad * 2 + op_length * row_h + foot_h;
+    panel_x = clamp(bbox_left - 4, _vx + 4, _vx + _vw - panel_w - 4);
+    panel_y = bbox_bottom + 4;
+    if (panel_y + panel_h > _vy + _vh - 4) panel_y = max(_vy + 4, bbox_top - 4 - panel_h);
+};
+
+row_y = function(_i) {
+    return panel_y + head_h + pad + _i * row_h;
+};
