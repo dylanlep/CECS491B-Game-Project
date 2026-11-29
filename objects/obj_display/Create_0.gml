@@ -28,3 +28,5 @@ function display_fit() {
 
     window_center();
 }
+
+display_fit();

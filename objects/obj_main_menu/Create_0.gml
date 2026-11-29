@@ -1,4 +1,10 @@
 /// obj_main_menu - Create
+
+// Create the screen-fitting object once, as early as possible
+if (!instance_exists(obj_display)) {
+    instance_create_depth(0, 0, 0, obj_display);
+}
+
 // Title screen: game name + START + SETTINGS.
 
 title_text = "BINARY BRAINS";
