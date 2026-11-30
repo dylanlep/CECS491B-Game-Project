@@ -93,7 +93,7 @@ if (_has_access_token || _has_user) {
         message_text = "Login successful!";
         ds_map_destroy(_data);
         scr_streak_clear();
-        room_goto(rm_mode_hub); 
+        room_goto(rm_main_menu); 
     } else {
         message_text = "Registration successful!";
         ds_map_destroy(_data);

@@ -51,7 +51,9 @@ if (global.pending_auth_mode == "auto_login") {
 		
         ds_map_destroy(_data);
 		scr_streak_clear();
-        room_goto(rm_mode_hub);
+        // Auto-login: stay on (or return to) the title screen; obj_main_menu
+        // rebuilds its buttons on its own once it sees the player is logged in.
+        if (room != rm_main_menu) room_goto(rm_main_menu);
 		
 		
     } else {

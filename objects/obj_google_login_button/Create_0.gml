@@ -24,7 +24,7 @@ var _result = google_login_check_return();
 
 if (_result.status == "success") {
     scr_streak_clear();
-    room_goto(rm_mode_hub);
+    room_goto(rm_main_menu);
 } else if (_result.status == "error") {
     message_text  = _result.message;
     message_color = c_red;
