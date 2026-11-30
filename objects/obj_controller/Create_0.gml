@@ -1,5 +1,19 @@
 //obj_controller - Create
 
+// This controller is persistent but also placed in rm_main_menu, so every return
+// to the main menu made a second copy that ran auto-login again (and jumped
+// straight back to the mode hub). Keep only the first one.
+if (instance_number(obj_controller) > 1) {
+    instance_destroy();
+    exit;
+}
+
+// The settings dropdown is persistent but used to be placed only in rm_login,
+// so auto-login (main menu -> mode hub) skipped it. Create it here instead.
+if (!instance_exists(obj_settings_menu)) {
+    instance_create_depth(0, 0, -9000, obj_settings_menu);
+}
+
 ini_open("saved_login.ini");
 
 if (ini_key_exists("Data", "token")) {

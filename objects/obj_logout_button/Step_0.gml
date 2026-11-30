@@ -1,5 +1,10 @@
 /// obj_logout_button - Step
 
+// Don't react while a pop-up or the settings dropdown is on top
+if (instance_exists(obj_friends_menu) || instance_exists(obj_audio_settings)
+    || instance_exists(obj_cheat_popup)
+    || (instance_exists(obj_settings_menu) && obj_settings_menu.is_open)) exit;
+
 if (!is_logging_out
     && mouse_check_button_pressed(mb_left)
     && mouse_x >= btn_x1 && mouse_x <= btn_x2

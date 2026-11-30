@@ -61,4 +61,4 @@ for (var r = 0; r < array_length(_visible); r++) {
 
 // --- BACK ---
 hover_back = ui_mouse_over(back_x, back_y, back_w, back_h);
-if (hover_back && _click) room_goto(rm_mode_hub);
+if (hover_back && _click) room_goto(rm_main_menu);   // SHOP now opens from the main menu

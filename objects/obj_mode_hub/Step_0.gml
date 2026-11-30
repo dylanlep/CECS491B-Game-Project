@@ -1,19 +1,20 @@
 /// obj_mode_hub - Step
 
-// Keep the login streak notice visible briefly, then dismiss it.
-if (variable_global_exists("streak_notice") && global.streak_notice) {
-    global.streak_notice_timer -= 1;
-    if (global.streak_notice_timer <= 0) global.streak_notice = false;
-}
-
 // SCRUM-47: freeze the hub while the cheat pop-up is open
 if (instance_exists(obj_cheat_popup)) exit;
 
-// SCRUM-38/39: freeze the hub while the friends screen is open
-if (instance_exists(obj_friends_menu)) exit;
+// Freeze the hub while the settings dropdown is open
+if (instance_exists(obj_settings_menu) && obj_settings_menu.is_open) exit;
 
 // SCRUM-47: demo keys 1-4 (see scr_cheat; turn off with CHEAT_DEMO_KEYS = false)
 cheat_demo_keys();
+
+// Esc goes back to the main menu
+if (keyboard_check_pressed(vk_escape)) {
+    sfx_play(snd_click);
+    room_goto(rm_main_menu);
+    exit;
+}
 
 var _count   = array_length(btn_label);
 var _clicked = -1;
@@ -48,16 +49,8 @@ if (_clicked < mode_count) {
     exit;
 }
 
-// --- Bottom row ---
-switch (_label) {
-    case "SHOP":
-        room_goto(rm_shop);   // SCRUM-29
-        break;
-    case "FRIENDS":
-        instance_create_depth(0, 0, -10000, obj_friends_menu);   // SCRUM-38/39
-        break;
-    case "PROFILE":
-        global.profile_return_room = room;   // Dylan H: lets the profile's BACK return here
-        room_goto(rm_profile);
-        break;
+// --- BACK to the main menu ---
+if (_label == "BACK") {
+    sfx_play(snd_click);
+    room_goto(rm_main_menu);
 }

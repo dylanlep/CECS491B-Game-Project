@@ -29,6 +29,7 @@ if (!is_open) {
         pos = 0;
 		just_opened = true;
         with(obj_login) { active_field = -1; }
+		mouse_clear(mb_left);
     }
 }
 
@@ -64,6 +65,9 @@ if (is_open && global.menu_focus == "language") {
 	        pos = 0;
 	        accept_key = false;
 	    }
+		
+		// Any click while the menu is open belongs to the menu only
+	    if (_left_click) mouse_clear(mb_left);
 	}
 }
 
@@ -236,6 +240,11 @@ switch(menu_level) {
 
 }
 
+// Remember the selections between sessions
+if (accept_key) {
+    global.current_difficulty = current_difficulty;
+    save_settings();
+}
 
 //Update length after changing menu_level
 //store # of options in current menu

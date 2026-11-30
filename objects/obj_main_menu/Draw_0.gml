@@ -1,5 +1,8 @@
 /// obj_main_menu - Draw
 
+// Name / level / coins, top-left (only when logged in)
+player_header_draw();
+
 draw_set_font(fnt_pixel);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
@@ -14,13 +17,13 @@ for (var i = 0; i < array_length(buttons); i++) {
     ui_button_draw(btn_x, _y, btn_width, btn_height, buttons[i], i == selected);
 }
 
-// Message under the buttons
+// Message under the title
 if (message_text != "") {
     draw_set_font(fnt_pixel);
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_yellow);
-    draw_text(room_width / 2, 200, message_text);
+    draw_text(room_width / 2, 84, message_text);
 }
 
 // Reset so other objects aren't affected

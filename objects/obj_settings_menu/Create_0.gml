@@ -64,6 +64,47 @@ global.menu_focus = "none";
 
 current_difficulty = "Easy";
 
+// --- Saved selections (languages on, current lesson, difficulty) ---
+// Kept in settings.ini so they survive closing the game.
+#macro SETTINGS_FILE "settings.ini"
+
+save_settings = function() {
+    ini_open(SETTINGS_FILE);
+    ini_write_real("Settings", "python", option_selected[1, 0]);
+    ini_write_real("Settings", "c",      option_selected[1, 1]);
+    ini_write_real("Settings", "java",   option_selected[1, 2]);
+    ini_write_string("Settings", "lesson",     global.current_lesson_language);
+    ini_write_string("Settings", "difficulty", current_difficulty);
+    ini_close();
+};
+
+load_settings = function() {
+    if (!file_exists(SETTINGS_FILE)) return;
+    ini_open(SETTINGS_FILE);
+    option_selected[1, 0] = ini_read_real("Settings", "python", 1) != 0;
+    option_selected[1, 1] = ini_read_real("Settings", "c",      0) != 0;
+    option_selected[1, 2] = ini_read_real("Settings", "java",   0) != 0;
+    var _lesson = ini_read_string("Settings", "lesson", "None");
+    var _diff   = ini_read_string("Settings", "difficulty", "Easy");
+    ini_close();
+
+    // Never end up with no languages on
+    if (!option_selected[1, 0] && !option_selected[1, 1] && !option_selected[1, 2]) option_selected[1, 0] = true;
+
+    // Only keep a lesson that is still switched on
+    var _names = ["Python", "C", "Java"];
+    global.current_lesson_language = "None";
+    for (var i = 0; i < 3; i++) {
+        if (_lesson == _names[i] && option_selected[1, i]) global.current_lesson_language = _lesson;
+    }
+
+    if (_diff == "Easy" || _diff == "Medium" || _diff == "Hard") current_difficulty = _diff;
+    global.current_difficulty = current_difficulty;
+};
+
+load_settings();
+global.current_difficulty = current_difficulty;
+
 op_length = 0;
 
 menu_level = 0;

@@ -1,5 +1,6 @@
 /// obj_logout_button - Create
-// Small "LOGOUT" button in the bottom-right corner of rm_lesson (256x240).
+// Small "LOGOUT" button in the bottom-right corner of the main menu (256x240).
+// obj_main_menu creates it while someone is logged in.
 
 draw_set_font(fnt_pixel);
 btn_width  = string_width("LOGOUT") + 16;   // fit the text + padding
@@ -11,3 +12,4 @@ btn_y2 = btn_y1 + btn_height;
 
 logout_request_id = -1;     // ID of the Supabase answer we're waiting for
 is_logging_out    = false;  // true while waiting, so extra clicks are ignored
+hovered           = false;  // mouse is over the button (drawn highlighted)
