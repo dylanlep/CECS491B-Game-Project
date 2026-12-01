@@ -1,5 +1,5 @@
 /// obj_back_button - Create
-// Small BACK button (bottom-right) that returns to the Game Mode Hub.
+// Small BACK button (bottom-right) that returns to the level-select map.
 
 btn_label  = "BACK";
 btn_width  = ui_button_width(btn_label);

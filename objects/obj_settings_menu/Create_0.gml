@@ -38,7 +38,7 @@ option[1, 2] = "Back";
 //add lang sub menu
 option[2, 0] = "Python";
 option[2, 1] = "C";
-option[2, 2] = "Java";
+option[2, 2] = "C++";
 option[2, 3] = "Back";
 
 
@@ -92,7 +92,7 @@ load_settings = function() {
     if (!option_selected[1, 0] && !option_selected[1, 1] && !option_selected[1, 2]) option_selected[1, 0] = true;
 
     // Only keep a lesson that is still switched on
-    var _names = ["Python", "C", "Java"];
+    var _names = ["Python", "C", "C++"];
     global.current_lesson_language = "None";
     for (var i = 0; i < 3; i++) {
         if (_lesson == _names[i] && option_selected[1, i]) global.current_lesson_language = _lesson;

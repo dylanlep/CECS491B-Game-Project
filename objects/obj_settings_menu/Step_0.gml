@@ -121,7 +121,7 @@ switch(menu_level) {
             
             if (option_selected[1, 0] == true) { option[3, added_count] = "Python"; added_count++; }
             if (option_selected[1, 1] == true) { option[3, added_count] = "C"; added_count++; }
-            if (option_selected[1, 2] == true) { option[3, added_count] = "Java"; added_count++; }
+            if (option_selected[1, 2] == true) { option[3, added_count] = "C++"; added_count++; }
                     
             
             option[3, added_count] = "Back";
@@ -182,7 +182,7 @@ switch(menu_level) {
 				if (option_selected[1, 2] == true && total_checked <= 1) { notice = "KEEP 1 LANGUAGE ON"; notice_timer = 120; }
 				else {
 					option_selected[1, 2] = !option_selected[1, 2];
-					if (option_selected[1, 2] == false && global.current_lesson_language == "Java") {
+					if (option_selected[1, 2] == false && global.current_lesson_language == "C++") {
 						global.current_lesson_language = "None";
 					}
 				}

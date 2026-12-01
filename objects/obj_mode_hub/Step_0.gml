@@ -6,9 +6,6 @@ if (instance_exists(obj_cheat_popup)) exit;
 // Freeze the hub while the settings dropdown is open
 if (instance_exists(obj_settings_menu) && obj_settings_menu.is_open) exit;
 
-// SCRUM-47: demo keys 1-4 (see scr_cheat; turn off with CHEAT_DEMO_KEYS = false)
-cheat_demo_keys();
-
 // Esc goes back to the main menu
 if (keyboard_check_pressed(vk_escape)) {
     sfx_play(snd_click);
@@ -39,7 +36,8 @@ var _label = btn_label[_clicked];
 if (_clicked < mode_count) {
     global.selected_mode = _label;      // remembered for the lesson to use later
     if (_label == "STORY") {
-        room_goto(rm_lesson);
+        global.map_output = "";
+        room_goto(rm_minimap_levelselect);   // pick a level on the map first
     } else if (_label == "LEADERBOARD") {
 		//SCRUM-43
 		room_goto(rm_leaderboard);

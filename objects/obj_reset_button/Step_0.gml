@@ -17,6 +17,8 @@ if (hovered && mouse_check_button_pressed(mb_left)) {
         current_slot   = -1;
         drag_from_slot = -1;
     }
+    _g.held_block = noone;   // nothing is being carried by the magnet any more
+
     // Empty all slots
     for (var i = 0; i < _g.word_count; i++) _g.slot_occupant[i] = noone;
 
