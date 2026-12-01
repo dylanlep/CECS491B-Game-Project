@@ -16,7 +16,7 @@ draw_rectangle(panel_x, panel_y, panel_x + panel_w, panel_y + panel_h, false);
 draw_set_color(make_color_rgb(16, 16, 36));
 draw_rectangle(panel_x + 2, panel_y + 2, panel_x + panel_w - 2, panel_y + panel_h - 2, false);
 
-draw_set_font(fnt_pixel);
+draw_set_font(scr_ui_font());
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 

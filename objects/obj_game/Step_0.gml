@@ -121,15 +121,54 @@ if (mouse_check_button_pressed(mb_left)
     exit;
 }
 
+// LEVEL NAVIGATION: return to the current language and selected level on the map.
+if (room == rm_lesson && mouse_check_button_pressed(mb_left)
+&& point_in_rectangle(mouse_x, mouse_y, back_button_x, back_button_y,
+    back_button_x + back_button_width, back_button_y + back_button_height)) {
+    global.selected_language = current_lesson;
+    global.selected_level = current_level;
+    global.map_output = "";
+    room_goto(rm_minimap_levelselect);
+    exit;
+}
+
 if (feedback_timer > 0) {
     feedback_timer -= 1;
     if (feedback_timer <= 0) feedback_text = "";
 }
 
+// MINIMAP CONTROLS: first click selects, second click or Enter starts the level.
+if (room == rm_minimap_levelselect) {
+    var level_count = array_length(global.world_levels[current_lesson]);
+    var move_x = keyboard_check_pressed(vk_right) + keyboard_check_pressed(ord("D"))
+        - keyboard_check_pressed(vk_left) - keyboard_check_pressed(ord("A"));
+    var move_y = keyboard_check_pressed(vk_down) + keyboard_check_pressed(ord("S"))
+        - keyboard_check_pressed(vk_up) - keyboard_check_pressed(ord("W"));
+    map_selected = clamp(map_selected + sign(move_x) + sign(move_y) * map_columns, 0, level_count - 1);
+    var start_level = keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space);
+    if (mouse_check_button_pressed(mb_left)) {
+        for (var i = 0; i < level_count; i++) {
+            var marker_x = map_start_x + (i mod map_columns) * map_spacing_x;
+            var marker_y = map_start_y + (i div map_columns) * map_spacing_y;
+            if (point_in_rectangle(mouse_x, mouse_y, marker_x, marker_y,
+                marker_x + map_marker_size, marker_y + map_marker_size)) {
+                start_level = map_selected == i;
+                map_selected = i;
+                break;
+            }
+        }
+    }
+    global.selected_level = map_selected;
+    if (start_level) {
+        room_goto(rm_lesson);
+        exit;
+    }
+}
+
 if (mouse_check_button_pressed(mb_left)) {
 
     // --- Language tabs ---
-    var show_language_tabs = room == rm_python_map;
+    var show_language_tabs = room == rm_minimap_levelselect;
     for (var i = 0; show_language_tabs && i < lesson_count; i++) {
         var bx1 = lang_button_x[i];
         var by1 = lang_button_y;
@@ -138,25 +177,13 @@ if (mouse_check_button_pressed(mb_left)) {
 
         if (mouse_x >= bx1 && mouse_x <= bx2 && mouse_y >= by1 && mouse_y <= by2) {
             current_lesson = i;
+            global.selected_language = i;
+            global.map_output = "";
             exit;
         }
     }
 
-    if (room == rm_python_map) {
-        // C and C++ show placeholders until their levels are built.
-        if (current_lesson != 0) exit;
-
-        for (var i = 0; i < array_length(global.python_levels); i++) {
-            var button_y = map_button_y + i * map_button_stride;
-            if (point_in_rectangle(mouse_x, mouse_y, map_button_x, button_y,
-                map_button_x + map_button_width, button_y + map_button_height)) {
-                global.python_level = i;
-                room_goto(rm_lesson);
-                break;
-            }
-        }
-        exit;
-    }
+    if (room == rm_minimap_levelselect) exit;
 
     // --- Check button ---
 	if (held_block == noone && mouse_x >= check_btn_x1 && mouse_x <= check_btn_x2
@@ -182,33 +209,13 @@ if (mouse_check_button_pressed(mb_left)) {
 	        var xp_earned = max(min_xp, base_xp - (mistake_count * mistake_penalty));
 	        language_scores[current_lesson] += xp_earned;
 
-	        var msg = "Correct! +" + string(xp_earned) + " XP";
-
             global.lesson_scores[current_lesson] = language_scores[current_lesson];
-            if (current_lesson == 0) {
-                global.python_completed[current_level] = true;
-                var world_complete = true;
-                for (var i = 0; i < array_length(global.python_completed); i++) {
-                    if (!global.python_completed[i]) {
-                        world_complete = false;
-                        break;
-                    }
-                }
-                var level_data = global.python_levels[current_level];
-                global.python_map_feedback = world_complete
-                    ? "World 1 complete! +" + string(xp_earned) + " XP"
-                    : msg;
-                global.python_map_output = variable_struct_exists(level_data, "output")
-                    ? "Output: " + level_data.output : "";
-                room_goto(rm_python_map);
-                exit;
-            }
-
-	        scr_build_board();
-
-	        // Set AFTER building, since the builder blanks the feedback text
-	        feedback_text  = msg;
-	        feedback_timer = 90;
+            global.world_progress[current_lesson].completed[current_level] = true;
+            var level_data = global.world_levels[current_lesson][current_level];
+            global.map_output = variable_struct_exists(level_data, "output")
+                ? "Output: " + level_data.output : "";
+            room_goto(rm_minimap_levelselect);
+            exit;
 
 	    } else {
 	        mistake_count += 1;

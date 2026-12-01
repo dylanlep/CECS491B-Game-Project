@@ -1,6 +1,6 @@
 /// obj_login - Draw Event
 
-draw_set_font(fnt_pixel);
+draw_set_font(scr_ui_font());
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 

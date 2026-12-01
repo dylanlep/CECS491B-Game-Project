@@ -1,11 +1,5 @@
-/// scr_build_board()
-/// Build a Python level or the legacy lesson board.
-
+/// Build the selected language's puzzle using the shared drag-and-drop board.
 function scr_build_board() {
     held_block = noone;
-    if (current_lesson == 0) {
-        scr_setup_level();
-    } else {
-        scr_setup_lesson();
-    }
+    scr_setup_level();
 }

@@ -19,6 +19,10 @@ pickup_y = 0;
 drag_moved = false;
 click_carry = false;
 
+// MAGNET VISUALS: separate from logical block positions used by the existing controls.
+magnet_draw_x = x;
+magnet_draw_y = y;
+
 // ---------- Hover bounce ----------
 is_hovered    = false;
 display_scale = 1;

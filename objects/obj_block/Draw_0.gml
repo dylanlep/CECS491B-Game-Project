@@ -16,6 +16,12 @@ var draw_h = block_height * display_scale;
 var draw_x = x - (draw_w - block_width)  / 2;
 var draw_y = y - (draw_h - block_height) / 2;
 
+// The magnet lifts only the visual. Releasing still snaps to the clicked blank.
+if (dragging && instance_exists(obj_magnet_hand_grabber)) {
+    draw_x = magnet_draw_x - (draw_w - block_width) / 2;
+    draw_y = magnet_draw_y - (draw_h - block_height) / 2;
+}
+
 draw_set_color(border_color);
 draw_rectangle(draw_x, draw_y, draw_x + draw_w, draw_y + draw_h, false);
 
@@ -24,7 +30,7 @@ draw_rectangle(draw_x + border_thickness, draw_y + border_thickness,
                 draw_x + draw_w - border_thickness, draw_y + draw_h - border_thickness, false);
 
 // ---------- Text, auto-scaled to always leave a clean margin ----------
-draw_set_font(fnt_pixel);
+draw_set_font(scr_ui_font());
 
 var text_padding = 4; // px of guaranteed breathing room on every side
 

@@ -1,6 +1,6 @@
 /// obj_login - Step Event
 
-draw_set_font(fnt_pixel);
+draw_set_font(scr_ui_font());
 
 var mx = mouse_x;
 var my = mouse_y;

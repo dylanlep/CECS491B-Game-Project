@@ -1,6 +1,12 @@
 /// obj_game - Draw Event
 
-draw_set_font(fnt_pixel);
+draw_set_font(scr_ui_font());
+
+// MINIMAP THEMES: Python green, C pink, C++ purple.
+if (room == rm_minimap_levelselect) {
+    var map_colors = [make_color_rgb(30, 68, 46), make_color_rgb(85, 40, 65), make_color_rgb(55, 40, 85)];
+    draw_clear(map_colors[current_lesson]);
+}
 
 if (account_open) {
     draw_set_color(c_black);
@@ -41,16 +47,27 @@ draw_set_color(c_black);
 draw_text(26, 29, "ACC");
 
 // XP / score display — own alignment, drawn first
-draw_set_halign(fa_right);
+draw_set_halign(room == rm_lesson ? fa_left : fa_right);
 draw_set_valign(fa_top);
 draw_set_color(c_white);
-draw_text(room_width - 4, 4, "XP: " + string(language_scores[current_lesson]));
+draw_text(room == rm_lesson ? 4 : room_width - 4, room == rm_minimap_levelselect ? 60 : 4,
+    "XP: " + string(language_scores[current_lesson]));
 
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
+// LEVEL NAVIGATION: red Back button in the bottom-left corner.
+if (room == rm_lesson) {
+    draw_set_color(c_red);
+    draw_rectangle(back_button_x, back_button_y,
+        back_button_x + back_button_width, back_button_y + back_button_height, false);
+    draw_set_color(c_white);
+    draw_text(back_button_x + back_button_width / 2,
+        back_button_y + back_button_height / 2, "BACK");
+}
+
 // Language tabs
-var show_language_tabs = room == rm_python_map;
+var show_language_tabs = room == rm_minimap_levelselect;
 for (var i = 0; show_language_tabs && i < lesson_count; i++) {
     var bx1 = lang_button_x[i];
     var by1 = lang_button_y;
@@ -68,41 +85,27 @@ for (var i = 0; show_language_tabs && i < lesson_count; i++) {
 
 
 
-if (room == rm_python_map) {
+if (room == rm_minimap_levelselect) {
     draw_set_color(c_white);
-    var python_selected = current_lesson == 0;
-    var map_level_count = python_selected ? array_length(global.python_levels) : map_placeholder_count;
-    draw_text(room_width / 2, 38, string_upper(lesson_names[current_lesson]) + " WORLD 1");
-    for (var i = 0; i < map_level_count; i++) {
-        var button_y = map_button_y + i * map_button_stride;
-        draw_sprite_stretched(spr_ui_box, 0, map_button_x, button_y,
-            map_button_width, map_button_height);
-        draw_set_color(c_black);
-        var button_label = "LEVEL " + string(i + 1);
-        if (!python_selected) {
-            button_label += " - TBD";
-        } else if (global.python_completed[i]) {
-            button_label += " - DONE";
-        }
-        draw_text(room_width / 2, button_y + map_button_height / 2, button_label);
-    }
-    if (python_selected) {
-        draw_set_color(c_white);
-        draw_text(room_width / 2, 201, global.python_map_feedback);
-        draw_text(room_width / 2, 218, global.python_map_output);
-    }
+    draw_text(room_width / 2, 38, string_upper(lesson_names[current_lesson]));
+    draw_text(room_width / 2, 66, "LEVEL " + string(map_selected + 1));
+    draw_text(room_width / 2, 220, "CLICK SELECTED / ENTER TO PLAY");
+    draw_text(room_width / 2, 234, global.map_output);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     exit;
 }
 
-// ---------- Level title, hint and fixed code text (Python levels) ----------
+// ---------- Level title, hint and fixed code text for every language ----------
 if (hint_text != "") {
     draw_set_halign(fa_center);
     draw_set_valign(fa_top);
     draw_set_color(c_yellow);
-    draw_text(room_width / 2, slot_area_y_start - 2,
-        "LEVEL " + string(current_level + 1) + ": " + level_title);
+    // Keep the title between the Account button and top-right language logo.
+    var title_text = "LEVEL " + string(current_level + 1) + ": " + level_title;
+    var title_scale = min(1, 152 / string_width(title_text));
+    draw_text_transformed(room_width / 2, slot_area_y_start - 2,
+        title_text, title_scale, title_scale, 0);
     draw_set_color(c_ltgray);
     draw_text_ext(room_width / 2, slot_area_y_start + 9, hint_text, -1, room_width - 20);
 }
@@ -111,7 +114,8 @@ draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
 draw_set_color(c_white);
 for (var f = 0; f < fixed_n; f++) {
-    draw_text(fixed_x[f], fixed_y[f], fixed_text[f]);
+    draw_text_transformed(fixed_x[f], fixed_y[f], fixed_text[f],
+        code_text_scale, code_text_scale, 0);
 }
 
 // restore what the rest of this event assumes
@@ -123,11 +127,13 @@ draw_set_valign(fa_middle);
 
 
 
-// Empty slot outlines — each sized to its own token's width
+// ANSWER AREA: one full-width underline per row, independent of answer lengths.
 draw_set_color(c_black);
 for (var i = 0; i < word_count; i++) {
-    draw_rectangle(slot_x[i], slot_y_row[i],
-        slot_x[i] + slot_w[i], slot_y_row[i] + slot_height, true);
+    if (i == 0 || slot_y_row[i] != slot_y_row[i - 1]) {
+        var underline_y = slot_y_row[i] + slot_height;
+        draw_line(side_margin, underline_y, room_width - side_margin, underline_y);
+    }
 }
 
 // Check button

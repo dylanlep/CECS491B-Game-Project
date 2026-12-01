@@ -13,8 +13,6 @@ account_busy = false;
 account_pending_email_change = false;
 
 // ---------- Lesson data for each language ----------
-lesson_tokens[0] = ["print", "(", "\"Hello, world!\"", ")", ";"];              // Python
-lesson_tokens[1] = ["printf", "(", "\"Hello, world!\"", ")", ";"];             // C
 
 lesson_names[0] = "Python";
 lesson_names[1] = "C";
@@ -22,21 +20,20 @@ lesson_names[2] = "C++";
 
 lesson_count   = array_length(lesson_names);
 if (!variable_global_exists("lesson_scores")) {
-    global.python_level = 0;
+    global.selected_level = 0;
+    global.selected_language = 0;
     global.lesson_scores = [0, 0, 0];
-    global.python_map_feedback = "";
-    global.python_map_output = "";
+    global.map_output = "";
 }
-current_lesson = 0;
+current_lesson = global.selected_language;
 
 // ---------- Language tab layout ----------
-lang_button_width   = 70;
+lang_button_width   = 60;
 lang_button_height  = 14;
 lang_button_spacing = 4;
 lang_button_y       = 4;
 
-var total_w = lesson_count * (lang_button_width + lang_button_spacing) - lang_button_spacing;
-var start_x = (room_width - total_w) / 2;
+var start_x = 10; // Leave the top-right corner clear for the language logo.
 
 for (var i = 0; i < lesson_count; i++) {
     lang_button_x[i] = start_x + i * (lang_button_width + lang_button_spacing);
@@ -66,19 +63,42 @@ mistake_count = 0; // wrong Check presses on the CURRENT round only
 
 
 
-// ---------- Python World 1 levels ----------
-global.python_levels = scr_python_levels();
-current_level = global.python_level;
-if (!variable_global_exists("python_completed")) {
-    global.python_completed = array_create(array_length(global.python_levels), false);
+// ---------- Shared level data and progress, indexed by language ----------
+// Progress is session-local. Each language keeps its own completion list.
+global.world_levels = [scr_python_levels(), scr_c_levels(), scr_cpp_levels()];
+current_level = global.selected_level;
+if (!variable_global_exists("world_progress")) {
+    global.world_progress = [];
+    for (var language = 0; language < lesson_count; language++) {
+        global.world_progress[language] = {
+            completed: array_create(array_length(global.world_levels[language]), false)
+        };
+    }
 }
 
-map_button_width = 140;
-map_button_height = 22;
-map_button_x = (room_width - map_button_width) / 2;
-map_button_y = 56;
-map_button_stride = 28;
-map_placeholder_count = 5; // Planned levels for C and C++.
+// MINIMAP LAYOUT: 32px sprites, five markers per row in the 256x240 room.
+map_columns = 5;
+map_marker_size = 32;
+map_start_x = 16;
+map_start_y = 112;
+map_spacing_x = 48;
+map_spacing_y = 64;
+map_selected = clamp(global.selected_level, 0, array_length(global.world_levels[current_lesson]) - 1);
+map_character = noone;
+if (room == rm_minimap_levelselect) {
+    for (var i = 0; i < array_length(global.world_levels[current_lesson]); i++) {
+        var marker = instance_create_layer(map_start_x + (i mod map_columns) * map_spacing_x,
+            map_start_y + (i div map_columns) * map_spacing_y, "Instances", obj_minimap_level_markers);
+        marker.level_index = i;
+    }
+    map_character = instance_create_layer(
+        map_start_x + (map_selected mod map_columns) * map_spacing_x,
+        map_start_y + (map_selected div map_columns) * map_spacing_y - 32,
+        "Instances", obj_minimap_character_sprite);
+}
+
+// LANGUAGE LOGO: same top-right position on the minimap and in every lesson.
+instance_create_layer(room_width - 36, 2, "Instances", obj_minimap_language_sprites);
 
 // Level-mode drawing state (scr_setup_level / scr_setup_lesson fill these in)
 fixed_n     = 0;
@@ -90,10 +110,21 @@ feedback_text = "";
 feedback_timer = 0;
 held_block = noone;
 
+// LEVEL NAVIGATION: shared bounds for drawing and clicking the Back button.
+back_button_x = 4;
+back_button_y = room_height - 20;
+back_button_width = 48;
+back_button_height = 16;
+
 // Gameplay feedback: remember the camera position while a wrong answer shakes it.
 shake_camera = -1;
 shake_origin_x = 0;
 shake_origin_y = 0;
 shake_remaining_us = 0;
 
-if (room != rm_python_map) scr_build_board();
+if (room != rm_minimap_levelselect) scr_build_board();
+
+// GAMEPLAY MAGNET: create once per lesson, never on the level-select map.
+if (room == rm_lesson && !instance_exists(obj_magnet_hand_grabber)) {
+    instance_create_layer(0, 0, "Instances", obj_magnet_hand_grabber);
+}

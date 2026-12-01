@@ -1,12 +1,12 @@
 {
   "$GMRoom":"v1",
-  "%Name":"rm_python_map",
+  "%Name":"rm_minimap_levelselect",
   "creationCodeFile":"",
   "inheritCode":false,
   "inheritCreationOrder":false,
   "inheritLayers":false,
   "instanceCreationOrder":[
-    {"name":"inst_753FA041","path":"rooms/rm_python_map/rm_python_map.yy",},
+    {"name":"inst_753FA041","path":"rooms/rm_minimap_levelselect/rm_minimap_levelselect.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -15,10 +15,10 @@
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4287583573,"depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
-  "name":"rm_python_map",
+  "name":"rm_minimap_levelselect",
   "parent":{
-    "name":"CECS 491B Binary Brains Project",
-    "path":"CECS 491B Binary Brains Project.yyp",
+    "name":"minimap",
+    "path":"folders/minimap.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

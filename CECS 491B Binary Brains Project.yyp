@@ -1,58 +1,325 @@
 {
-  "$GMProject":"v1",
-  "%Name":"CECS 491B Binary Brains Project",
-  "AudioGroups":[
-    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  "$GMProject": "v1",
+  "%Name": "CECS 491B Binary Brains Project",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
   ],
-  "configs":{
-    "children":[],
-    "name":"Default",
+  "configs": {
+    "children": [],
+    "name": "Default"
   },
-  "defaultScriptType":1,
-  "Folders":[],
-  "ForcedPrefabProjectReferences":[],
-  "IncludedFiles":[],
-  "isEcma":false,
-  "LibraryEmitters":[],
-  "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+  "defaultScriptType": 1,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "gameplay magnet hand grabber",
+      "folderPath": "folders/gameplay magnet hand grabber.yy",
+      "name": "gameplay magnet hand grabber",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "minimap",
+      "folderPath": "folders/minimap.yy",
+      "name": "minimap",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "PressStart2P-OFL.txt",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "PressStart2P-OFL.txt",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "PressStart2P-Regular.ttf",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "PressStart2P-Regular.ttf",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2026.0.0.16"
   },
-  "name":"CECS 491B Binary Brains Project",
-  "resources":[
-    {"id":{"name":"fnt_pixel","path":"fonts/fnt_pixel/fnt_pixel.yy",},},
-    {"id":{"name":"obj_block","path":"objects/obj_block/obj_block.yy",},},
-    {"id":{"name":"obj_friends","path":"objects/obj_friends/obj_friends.yy",},},
-    {"id":{"name":"obj_game","path":"objects/obj_game/obj_game.yy",},},
-    {"id":{"name":"obj_login","path":"objects/obj_login/obj_login.yy",},},
-    {"id":{"name":"obj_profile","path":"objects/obj_profile/obj_profile.yy",},},
-    {"id":{"name":"rm_lesson","path":"rooms/rm_lesson/rm_lesson.yy",},},
-    {"id":{"name":"rm_python_map","path":"rooms/rm_python_map/rm_python_map.yy",},},
-    {"id":{"name":"rm_login","path":"rooms/rm_login/rm_login.yy",},},
-    {"id":{"name":"rm_profile","path":"rooms/rm_profile/rm_profile.yy",},},
-    {"id":{"name":"scr_build_board","path":"scripts/scr_build_board/scr_build_board.yy",},},
-    {"id":{"name":"scr_gameplay_feedback","path":"scripts/scr_gameplay_feedback/scr_gameplay_feedback.yy",},},
-    {"id":{"name":"scr_classify_token","path":"scripts/scr_classify_token/scr_classify_token.yy",},},
-    {"id":{"name":"scr_get_token_color","path":"scripts/scr_get_token_color/scr_get_token_color.yy",},},
-    {"id":{"name":"scr_layout_login_fields","path":"scripts/scr_layout_login_fields/scr_layout_login_fields.yy",},},
-    {"id":{"name":"scr_login_user","path":"scripts/scr_login_user/scr_login_user.yy",},},
-    {"id":{"name":"scr_python_levels","path":"scripts/scr_python_levels/scr_python_levels.yy",},},
-    {"id":{"name":"scr_register_user","path":"scripts/scr_register_user/scr_register_user.yy",},},
-    {"id":{"name":"scr_setup_lesson","path":"scripts/scr_setup_lesson/scr_setup_lesson.yy",},},
-    {"id":{"name":"scr_setup_level","path":"scripts/scr_setup_level/scr_setup_level.yy",},},
-    {"id":{"name":"scr_submit_login_form","path":"scripts/scr_submit_login_form/scr_submit_login_form.yy",},},
-    {"id":{"name":"spr_ui_box_focus","path":"sprites/spr_ui_box_focus/spr_ui_box_focus.yy",},},
-    {"id":{"name":"spr_ui_box","path":"sprites/spr_ui_box/spr_ui_box.yy",},},
+  "name": "CECS 491B Binary Brains Project",
+  "resources": [
+    {
+      "id": {
+        "name": "fnt_pixel",
+        "path": "fonts/fnt_pixel/fnt_pixel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_block",
+        "path": "objects/obj_block/obj_block.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_friends",
+        "path": "objects/obj_friends/obj_friends.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_game",
+        "path": "objects/obj_game/obj_game.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_login",
+        "path": "objects/obj_login/obj_login.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_magnet_hand_grabber",
+        "path": "objects/obj_magnet_hand_grabber/obj_magnet_hand_grabber.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_minimap_character_sprite",
+        "path": "objects/obj_minimap_character_sprite/obj_minimap_character_sprite.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_minimap_language_sprites",
+        "path": "objects/obj_minimap_language_sprites/obj_minimap_language_sprites.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_minimap_level_markers",
+        "path": "objects/obj_minimap_level_markers/obj_minimap_level_markers.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_profile",
+        "path": "objects/obj_profile/obj_profile.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lesson",
+        "path": "rooms/rm_lesson/rm_lesson.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_login",
+        "path": "rooms/rm_login/rm_login.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_minimap_levelselect",
+        "path": "rooms/rm_minimap_levelselect/rm_minimap_levelselect.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_profile",
+        "path": "rooms/rm_profile/rm_profile.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_build_board",
+        "path": "scripts/scr_build_board/scr_build_board.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_classify_token",
+        "path": "scripts/scr_classify_token/scr_classify_token.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_gameplay_feedback",
+        "path": "scripts/scr_gameplay_feedback/scr_gameplay_feedback.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_get_token_color",
+        "path": "scripts/scr_get_token_color/scr_get_token_color.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_layout_login_fields",
+        "path": "scripts/scr_layout_login_fields/scr_layout_login_fields.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_login_user",
+        "path": "scripts/scr_login_user/scr_login_user.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_python_levels",
+        "path": "scripts/scr_python_levels/scr_python_levels.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_register_user",
+        "path": "scripts/scr_register_user/scr_register_user.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_setup_lesson",
+        "path": "scripts/scr_setup_lesson/scr_setup_lesson.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_setup_level",
+        "path": "scripts/scr_setup_level/scr_setup_level.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_submit_login_form",
+        "path": "scripts/scr_submit_login_form/scr_submit_login_form.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_ui_font",
+        "path": "scripts/scr_ui_font/scr_ui_font.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_world_levels",
+        "path": "scripts/scr_world_levels/scr_world_levels.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_magnet_arm",
+        "path": "sprites/spr_magnet_arm/spr_magnet_arm.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_magnet_hand",
+        "path": "sprites/spr_magnet_hand/spr_magnet_hand.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_minimap_character_sprite",
+        "path": "sprites/spr_minimap_character_sprite/spr_minimap_character_sprite.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_minimap_language_sprites",
+        "path": "sprites/spr_minimap_language_sprites/spr_minimap_language_sprites.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_minimap_level_markers",
+        "path": "sprites/spr_minimap_level_markers/spr_minimap_level_markers.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_ui_box_focus",
+        "path": "sprites/spr_ui_box_focus/spr_ui_box_focus.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_ui_box",
+        "path": "sprites/spr_ui_box/spr_ui_box.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_ui_font_bitmap",
+        "path": "sprites/spr_ui_font_bitmap/spr_ui_font_bitmap.yy"
+      }
+    }
   ],
-  "resourceType":"GMProject",
-  "resourceVersion":"2.0",
-  "RoomOrderNodes":[
-    {"roomId":{"name":"rm_lesson","path":"rooms/rm_lesson/rm_lesson.yy",},},
-    {"roomId":{"name":"rm_python_map","path":"rooms/rm_python_map/rm_python_map.yy",},},
-    {"roomId":{"name":"rm_profile","path":"rooms/rm_profile/rm_profile.yy",},},
-    {"roomId":{"name":"rm_login","path":"rooms/rm_login/rm_login.yy",},},
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_minimap_levelselect",
+        "path": "rooms/rm_minimap_levelselect/rm_minimap_levelselect.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lesson",
+        "path": "rooms/rm_lesson/rm_lesson.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_profile",
+        "path": "rooms/rm_profile/rm_profile.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_login",
+        "path": "rooms/rm_login/rm_login.yy"
+      }
+    }
   ],
-  "templateType":"game",
-  "TextureGroups":[
-    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
-  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
 }

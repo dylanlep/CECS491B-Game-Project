@@ -4,8 +4,8 @@ if (instance_exists(obj_friends)) exit;
 
 if (!instance_exists(obj_game) || obj_game.account_open) exit;
 
-var mx = mouse_x;
-var my = mouse_y;
+var mx = device_mouse_x(0);
+var my = device_mouse_y(0);
 
 var over_me = (mx >= x && mx <= x + block_width && my >= y && my <= y + block_height);
 
@@ -13,9 +13,11 @@ is_hovered = over_me && obj_game.held_block == noone;
 var target_scale = is_hovered ? hover_scale : 1;
 display_scale += (target_scale - display_scale) * hover_ease;
 
-if (obj_game.held_block == noone && over_me && mouse_check_button_pressed(mb_left)) {
+if (obj_game.held_block == noone && over_me && device_mouse_check_button_pressed(0, mb_left)) {
     dragging   = true;
     obj_game.held_block = id;
+    magnet_draw_x = x;
+    magnet_draw_y = y;
     with (obj_game) {
         scr_gameplay_feedback(GameplayFeedback.BlockPickup);
     }
@@ -42,7 +44,7 @@ if (dragging) {
         drag_moved = true;
     }
 
-    if (mouse_check_button_released(mb_left)) {
+    if (device_mouse_check_button_released(0, mb_left)) {
         // A click without a drag keeps the block attached until the next click.
         if (!click_carry && !drag_moved) {
             click_carry = true;
