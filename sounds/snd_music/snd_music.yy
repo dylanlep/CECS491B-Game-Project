@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":15.9985485,
+  "duration":51.200045,
   "exportDir":"",
   "name":"snd_music",
   "parent":{
