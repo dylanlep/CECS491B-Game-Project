@@ -79,6 +79,8 @@ if (level_complete_open) {
     if (_go_next) {
         // Back to the map, on the level just finished (marker now shows as complete)
         level_complete_open = false;
+		        // GAME MODES: practice goes on to another random level instead of the map
+        if (mode_is_active()) { mode_after_solve(); exit; }
         global.selected_language = current_lesson;
         global.selected_level    = current_level;
         room_goto(rm_minimap_levelselect);
@@ -119,6 +121,7 @@ if (pause_open) {
             pause_message = "";
             break;
         case 2: // QUIT -> back to the level-select map on the same language and level
+		    if (mode_is_active()) { room_goto(rm_mode_hub); break; }   // GAME MODES: back to the mode list
             global.selected_language = current_lesson;
             global.selected_level    = current_level;
             global.map_output        = "";

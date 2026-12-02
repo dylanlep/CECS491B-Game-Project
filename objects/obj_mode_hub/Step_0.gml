@@ -39,10 +39,12 @@ if (_clicked < mode_count) {
         global.map_output = "";
         room_goto(rm_minimap_levelselect);   // pick a level on the map first
     } else if (_label == "LEADERBOARD") {
-		//SCRUM-43
-		room_goto(rm_leaderboard);
-	} else {
-        message_text = _label + " MODE COMING SOON";
+        //SCRUM-43
+        room_goto(rm_leaderboard);
+    } else {
+        // GAME MODES (local demo): PRACTICE / CHALLENGE / QUIZ / BOSS reuse the lesson (scr_game_modes)
+        sfx_play(snd_click);
+        room_goto(rm_lesson);
     }
     exit;
 }

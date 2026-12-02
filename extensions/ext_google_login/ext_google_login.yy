@@ -1,5 +1,5 @@
 {
-  "$GMExtension":"v1",
+  "$GMExtension":"",
   "%Name":"ext_google_login",
   "androidactivityinject":null,
   "androidclassname":"",
@@ -38,10 +38,8 @@
   "iosSystemFrameworkEntries":[],
   "iosThirdPartyFrameworkEntries":[],
   "license":"",
-  "maccodeinjection":"",
   "maccompilerflags":"",
   "maclinkerflags":"",
-  "macProps":false,
   "macsourcedir":"",
   "name":"ext_google_login",
   "options":[],

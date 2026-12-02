@@ -18,7 +18,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"CECS 491B Binary Brains Project",
   "resources":[
@@ -49,6 +49,7 @@
     {"id":{"name":"obj_reset_button","path":"objects/obj_reset_button/obj_reset_button.yy",},},
     {"id":{"name":"obj_settings_menu","path":"objects/obj_settings_menu/obj_settings_menu.yy",},},
     {"id":{"name":"obj_shop","path":"objects/obj_shop/obj_shop.yy",},},
+    {"id":{"name":"Object26","path":"objects/Object26/Object26.yy",},},
     {"id":{"name":"rm_leaderboard","path":"rooms/rm_leaderboard/rm_leaderboard.yy",},},
     {"id":{"name":"rm_lesson","path":"rooms/rm_lesson/rm_lesson.yy",},},
     {"id":{"name":"rm_login","path":"rooms/rm_login/rm_login.yy",},},
@@ -63,6 +64,7 @@
     {"id":{"name":"scr_classify_token","path":"scripts/scr_classify_token/scr_classify_token.yy",},},
     {"id":{"name":"scr_concept_cards","path":"scripts/scr_concept_cards/scr_concept_cards.yy",},},
     {"id":{"name":"scr_friends","path":"scripts/scr_friends/scr_friends.yy",},},
+    {"id":{"name":"scr_game_modes","path":"scripts/scr_game_modes/scr_game_modes.yy",},},
     {"id":{"name":"scr_gameplay_feedback","path":"scripts/scr_gameplay_feedback/scr_gameplay_feedback.yy",},},
     {"id":{"name":"scr_get_token_color","path":"scripts/scr_get_token_color/scr_get_token_color.yy",},},
     {"id":{"name":"scr_google_login","path":"scripts/scr_google_login/scr_google_login.yy",},},

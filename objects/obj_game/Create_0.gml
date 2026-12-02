@@ -175,8 +175,8 @@ shake_origin_x     = 0;
 shake_origin_y     = 0;
 shake_remaining_us = 0;
 
-// ---------- Build the first level (not on the map) ----------
-if (room != rm_minimap_levelselect) scr_build_board();
+// GAME MODES (local demo): PRACTICE / CHALLENGE / QUIZ / BOSS pick their own level (scr_game_modes)
+if (room == rm_lesson && mode_is_active()) mode_start();
 
 // GAMEPLAY MAGNET: create once per lesson, never on the level-select map.
 if (room == rm_lesson && !instance_exists(obj_magnet_hand_grabber)) {
